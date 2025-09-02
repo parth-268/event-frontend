@@ -8,10 +8,11 @@ export interface Guest {
   designation: string;
   email: string;
   rsvpStatus: string;
+  eventId?: number | null; // Added eventId to link to an Event
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class GuestService {
   private apiUrl = 'http://localhost:8080/api/guests';
@@ -24,5 +25,17 @@ export class GuestService {
 
   addGuest(guest: Guest): Observable<Guest> {
     return this.http.post<Guest>(this.apiUrl, guest);
+  }
+
+  updateGuest(id: number, guest: Guest): Observable<Guest> {
+    return this.http.put<Guest>(`${this.apiUrl}/${id}`, guest);
+  }
+
+  deleteGuest(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  getGuest(id: number): Observable<Guest> {
+    return this.http.get<Guest>(`${this.apiUrl}/${id}`);
   }
 }

@@ -1,36 +1,116 @@
-<div class="guest-add-container">
-  <h2 class="heading">Add New Guest</h2>
+<div class="form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-icon mat-card-avatar>person_add</mat-icon>
+      <mat-card-title>Add a New Guest</mat-card-title>
+      <mat-card-subtitle>Fill in the guest's details and assign them to an event</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit(guestForm)" #guestForm="ngForm" class="guest-form">
+        <!-- Event Select -->
+        <mat-form-field appearance="outline">
+          <mat-label>Assign to Event</mat-label>
+          <mat-select
+            [(ngModel)]="guest.eventId"
+            name="eventId"
+            required
+            [disabled]="isLoadingEvents"
+          >
+            @if (isLoadingEvents) {
+              <mat-option><mat-spinner diameter="20"></mat-spinner> Loading Events...</mat-option>
+            } @else {
+              @for (event of events; track event.id) {
+                <mat-option [value]="event.id">{{ event.title }}</mat-option>
+              }
+            }
+          </mat-select>
+          <mat-icon matSuffix>event</mat-icon>
+        </mat-form-field>
 
-  <form #guestForm="ngForm" (ngSubmit)="onSubmit(guestForm)" class="guest-form">
-    <label>
-      Name
-      <input [(ngModel)]="guest.name" name="name" required />
-    </label>
+        <!-- Guest Name -->
+        <mat-form-field appearance="outline">
+          <mat-label>Guest Name</mat-label>
+          <input
+            matInput
+            [(ngModel)]="guest.name"
+            name="name"
+            placeholder="e.g., Jane Doe"
+            required
+          />
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
 
-    <label>
-      Designation
-      <input [(ngModel)]="guest.designation" name="designation" required />
-    </label>
+        <!-- Guest Designation -->
+        <mat-form-field appearance="outline">
+          <mat-label>Designation</mat-label>
+          <input
+            matInput
+            [(ngModel)]="guest.designation"
+            name="designation"
+            placeholder="e.g., Keynote Speaker"
+            required
+          />
+          <mat-icon matSuffix>work</mat-icon>
+        </mat-form-field>
 
-    <label>
-      Email
-      <input [(ngModel)]="guest.email" name="email" type="email" required />
-    </label>
+        <!-- Guest Email -->
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="guest.email"
+            name="email"
+            placeholder="e.g., jane.doe@example.com"
+            required
+          />
+          <mat-icon matSuffix>email</mat-icon>
+        </mat-form-field>
 
-    <label>
-      RSVP Status
-      <select [(ngModel)]="guest.rsvpStatus" name="rsvpStatus" required>
-        <option *ngFor="let option of rsvpOptions" [value]="option">
-          {{ option }}
-        </option>
-      </select>
-    </label>
+        <!-- RSVP Status -->
+        <mat-form-field appearance="outline">
+          <mat-label>RSVP Status</mat-label>
+          <mat-select [(ngModel)]="guest.rsvpStatus" name="rsvpStatus" required>
+            @for (option of rsvpOptions; track option) {
+              <mat-option [value]="option">{{ option }}</mat-option>
+            }
+          </mat-select>
+          <mat-icon matSuffix>check_circle_outline</mat-icon>
+        </mat-form-field>
 
-    <button type="submit" [disabled]="guestForm.invalid || isSubmitting">
-      {{ isSubmitting ? 'Saving...' : 'Save Guest' }}
-    </button>
-  </form>
+        <!-- Form Actions -->
+        <mat-card-actions class="form-actions">
+          <button
+            mat-stroked-button
+            color="warn"
+            type="button"
+            routerLink="/guests"
+            [disabled]="isSubmitting"
+          >
+            Cancel
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="guestForm.invalid || isSubmitting"
+          >
+            @if (isSubmitting) {
+              <mat-spinner diameter="24"></mat-spinner>
+            } @else {
+              <span>Add Guest</span>
+            }
+          </button>
+        </mat-card-actions>
 
-  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
-  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+        <!-- Messages -->
+        @if (successMessage) {
+          <div class="form-message success">{{ successMessage }}</div>
+        }
+        @if (errorMessage) {
+          <div class="form-message error">{{ errorMessage }}</div>
+        }
+      </form>
+    </mat-card-content>
+  </mat-card>
 </div>

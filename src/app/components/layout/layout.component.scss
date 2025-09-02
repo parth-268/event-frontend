@@ -1,24 +1,50 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .app-header {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
   .logo {
-    font-weight: 700;
-    font-size: 1.2rem;
-    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .spacer {
+    flex: 1 1 auto;
   }
 
   nav a {
     margin-left: 1rem;
     font-weight: 500;
-    color: white;
 
     &.active {
-      border-bottom: 2px solid var(--mat-sys-secondary);
+      background-color: rgba(255, 255, 255, 0.1);
     }
   }
 }
 
 .app-main {
-  padding: 2rem 0;
-  min-height: calc(100vh - 160px);
+  flex: 1;
+  padding: 24px;
+  background-color: #f4f7fa;
 }
 
 .app-footer {
@@ -26,4 +52,19 @@
   padding: 1.5rem;
   font-size: 0.9rem;
   color: var(--mat-sys-on-surface-variant);
+  background-color: #f4f7fa;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
 }

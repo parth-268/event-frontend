@@ -1,29 +1,30 @@
-<mat-toolbar color="primary" class="app-header" role="navigation">
-  <span class="logo">🎉 Event Hub</span>
-  <span class="spacer"></span>
+<div class="app-container">
+  <mat-toolbar color="primary" class="app-header">
+    <div class="logo">
+      <mat-icon>celebration</mat-icon>
+      <span>Event Hub</span>
+    </div>
+    <span class="spacer"></span>
+    <nav class="desktop-nav">
+      <a mat-button routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a mat-button routerLink="/events" routerLinkActive="active">Events</a>
+      <a mat-button routerLink="/guests" routerLinkActive="active">Guests</a>
+    </nav>
+    <button mat-icon-button [matMenuTriggerFor]="menu" class="mobile-nav">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <a mat-menu-item routerLink="/dashboard">Dashboard</a>
+      <a mat-menu-item routerLink="/events">Events</a>
+      <a mat-menu-item routerLink="/guests">Guests</a>
+    </mat-menu>
+  </mat-toolbar>
 
-  <nav>
-    <a
-      mat-button
-      routerLink="/"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-    >
-      Home
-    </a>
-    <a mat-button routerLink="/events" routerLinkActive="active">Events</a>
-    <a mat-button routerLink="/guests" routerLinkActive="active">Guests</a>
-    <a mat-button routerLink="/budget" routerLinkActive="active">Budget</a>
-    <a mat-button routerLink="/schedule" routerLinkActive="active">Schedule</a>
-  </nav>
-</mat-toolbar>
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
 
-<main class="app-main container">
-  <router-outlet></router-outlet>
-</main>
-
-<mat-divider></mat-divider>
-
-<footer class="app-footer">
-  <p>&copy; 2025 Event Management Hub · Built with Angular & Spring Boot 🚀</p>
-</footer>
+  <footer class="app-footer">
+    <p>&copy; 2025 Event Management Hub · Built with Angular & Spring Boot 🚀</p>
+  </footer>
+</div>

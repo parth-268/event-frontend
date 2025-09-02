@@ -7,10 +7,12 @@ export interface Event {
   title: string;
   venue: string;
   date: string;
+  time?: string;
+  description?: string;
 }
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class EventService {
   private apiUrl = 'http://localhost:8080/api/events';
@@ -23,5 +25,17 @@ export class EventService {
 
   addEvent(event: Event): Observable<Event> {
     return this.http.post<Event>(this.apiUrl, event);
+  }
+
+  updateEvent(id: number, event: Event): Observable<Event> {
+    return this.http.put<Event>(`${this.apiUrl}/${id}`, event);
+  }
+
+  deleteEvent(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  getEvent(id: number): Observable<Event> {
+    return this.http.get<Event>(`${this.apiUrl}/${id}`);
   }
 }

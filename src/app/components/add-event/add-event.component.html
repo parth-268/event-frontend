@@ -1,17 +1,107 @@
-<div class="container">
-  <div class="card">
-    <h2 class="mb-4">Add Event</h2>
+<div class="form-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-icon mat-card-avatar>event_note</mat-icon>
+      <mat-card-title>Create a New Event</mat-card-title>
+      <mat-card-subtitle>Fill in the details below to get started</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit(eventForm)" #eventForm="ngForm" class="event-form">
+        <!-- Event Title -->
+        <mat-form-field appearance="outline">
+          <mat-label>Event Title</mat-label>
+          <input
+            matInput
+            [(ngModel)]="event.title"
+            name="title"
+            placeholder="e.g., Annual Tech Conference"
+            required
+          />
+          <mat-icon matSuffix>title</mat-icon>
+        </mat-form-field>
 
-    <form (ngSubmit)="onSubmit(eventForm)" #eventForm="ngForm">
-      <input [(ngModel)]="event.title" name="title" placeholder="Enter event title" required />
-      <input [(ngModel)]="event.venue" name="venue" placeholder="Enter venue" required />
-      <input [(ngModel)]="event.date" name="date" type="date" required />
+        <!-- Event Venue -->
+        <mat-form-field appearance="outline">
+          <mat-label>Venue</mat-label>
+          <input
+            matInput
+            [(ngModel)]="event.venue"
+            name="venue"
+            placeholder="e.g., Grand Convention Center"
+            required
+          />
+          <mat-icon matSuffix>location_on</mat-icon>
+        </mat-form-field>
 
-      <button type="submit" class="btn primary">Save Event</button>
-      <a routerLink="/events" class="btn secondary">Cancel</a>
-    </form>
+        <!-- Event Date and Time Grid -->
+        <div class="date-time-grid">
+          <!-- Event Date -->
+          <mat-form-field appearance="outline">
+            <mat-label>Event Date</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker"
+              [(ngModel)]="event.date"
+              name="date"
+              [min]="minDate"
+              required
+            />
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
 
-    <div *ngIf="successMessage" class="mt-4 text-center">{{ successMessage }}</div>
-    <div *ngIf="errorMessage" class="mt-4 text-center">{{ errorMessage }}</div>
-  </div>
+          <!-- Event Time -->
+          <mat-form-field appearance="outline">
+            <mat-label>Start Time</mat-label>
+            <input matInput type="time" [(ngModel)]="event.time" name="time" required />
+          </mat-form-field>
+        </div>
+
+        <!-- Event Description -->
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <textarea
+            matInput
+            [(ngModel)]="event.description"
+            name="description"
+            rows="4"
+            placeholder="Briefly describe the event..."
+          ></textarea>
+        </mat-form-field>
+
+        <!-- Form Actions -->
+        <mat-card-actions class="form-actions">
+          <button
+            mat-stroked-button
+            color="warn"
+            type="button"
+            routerLink="/dashboard"
+            [disabled]="isSubmitting"
+          >
+            Cancel
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="eventForm.invalid || isSubmitting"
+          >
+            @if (isSubmitting) {
+              <mat-spinner diameter="24"></mat-spinner>
+            } @else {
+              <span>Create Event</span>
+            }
+          </button>
+        </mat-card-actions>
+
+        <!-- Messages -->
+        @if (successMessage) {
+          <div class="form-message success">{{ successMessage }}</div>
+        }
+        @if (errorMessage) {
+          <div class="form-message error">{{ errorMessage }}</div>
+        }
+      </form>
+    </mat-card-content>
+  </mat-card>
 </div>

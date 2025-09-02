@@ -4,20 +4,24 @@ import { LayoutComponent } from './components/layout/layout.component';
 import { EventListComponent } from './components/event-list/event-list.component';
 import { AddEventComponent } from './components/add-event/add-event.component';
 import { GuestListComponent } from './components/guest-list/guest-list.component';
-import { LandingPageComponent } from './components/landing-page/landing-page.component';
-// import { AddGuestComponent } from './components/add-guest/add-guest.component';
+import { GuestAddComponent } from './components/guest-add/guest-add.component';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+// import { EditEventComponent } from './components/edit-event/edit-event.component';
+// import { EditGuestComponent } from './components/edit-guest/edit-guest.component';
 
 export const routes: Routes = [
   {
     path: '',
     component: LayoutComponent,
     children: [
-      { path: '', component: LandingPageComponent }, // default route
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardComponent },
       { path: 'events', component: EventListComponent },
       { path: 'add-event', component: AddEventComponent },
+      // { path: 'events/edit/:id', component: EditEventComponent },
       { path: 'guests', component: GuestListComponent },
-      // { path: 'guests/add', component: AddGuestComponent },
-      // future: budget, schedule...
+      { path: 'add-guest', component: GuestAddComponent },
+      // { path: 'guests/edit/:id', component: EditGuestComponent },
     ],
   },
 ];
