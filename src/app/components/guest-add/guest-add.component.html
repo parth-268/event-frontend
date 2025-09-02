@@ -1,0 +1,36 @@
+<div class="guest-add-container">
+  <h2 class="heading">Add New Guest</h2>
+
+  <form #guestForm="ngForm" (ngSubmit)="onSubmit(guestForm)" class="guest-form">
+    <label>
+      Name
+      <input [(ngModel)]="guest.name" name="name" required />
+    </label>
+
+    <label>
+      Designation
+      <input [(ngModel)]="guest.designation" name="designation" required />
+    </label>
+
+    <label>
+      Email
+      <input [(ngModel)]="guest.email" name="email" type="email" required />
+    </label>
+
+    <label>
+      RSVP Status
+      <select [(ngModel)]="guest.rsvpStatus" name="rsvpStatus" required>
+        <option *ngFor="let option of rsvpOptions" [value]="option">
+          {{ option }}
+        </option>
+      </select>
+    </label>
+
+    <button type="submit" [disabled]="guestForm.invalid || isSubmitting">
+      {{ isSubmitting ? 'Saving...' : 'Save Guest' }}
+    </button>
+  </form>
+
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+</div>

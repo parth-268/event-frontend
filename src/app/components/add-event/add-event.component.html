@@ -1,0 +1,17 @@
+<div class="container">
+  <div class="card">
+    <h2 class="mb-4">Add Event</h2>
+
+    <form (ngSubmit)="onSubmit(eventForm)" #eventForm="ngForm">
+      <input [(ngModel)]="event.title" name="title" placeholder="Enter event title" required />
+      <input [(ngModel)]="event.venue" name="venue" placeholder="Enter venue" required />
+      <input [(ngModel)]="event.date" name="date" type="date" required />
+
+      <button type="submit" class="btn primary">Save Event</button>
+      <a routerLink="/events" class="btn secondary">Cancel</a>
+    </form>
+
+    <div *ngIf="successMessage" class="mt-4 text-center">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="mt-4 text-center">{{ errorMessage }}</div>
+  </div>
+</div>

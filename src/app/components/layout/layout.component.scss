@@ -1,0 +1,29 @@
+.app-header {
+  .logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+  }
+
+  nav a {
+    margin-left: 1rem;
+    font-weight: 500;
+    color: white;
+
+    &.active {
+      border-bottom: 2px solid var(--mat-sys-secondary);
+    }
+  }
+}
+
+.app-main {
+  padding: 2rem 0;
+  min-height: calc(100vh - 160px);
+}
+
+.app-footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--mat-sys-on-surface-variant);
+}

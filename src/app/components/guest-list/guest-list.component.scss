@@ -1,0 +1,32 @@
+.guest-list-container {
+  padding: 1.5rem;
+}
+
+table {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mat-header-cell {
+  background-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font-weight: 600;
+}
+
+.mat-cell, .mat-header-cell {
+  padding: 12px;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.empty-state {
+  text-align: center;
+  margin: 2rem 0;
+  font-size: 1.1rem;
+  color: #666;
+}
